@@ -231,7 +231,18 @@ const showLg=()=>{ME=null;OK=0;$('#lg').hidden=false};
 async function lgn(e){e.preventDefault();const f=e.target;try{await api('login',{u:f.elements.u.value,p:f.elements.p.value});f.reset();$('#lger').textContent='';await boot()}catch(x){$('#lger').textContent=x.message}return false}
 async function out_(){await api('logout',{}).catch(()=>0);location.reload()}
 async function pull(){const d=await api('data');['log',...Object.keys(M)].forEach(c=>{DB[c]=(d[c]||[]).map(r=>{M[c]&&M[c].f.forEach(f=>{if(['num','rp','auto'].includes(f[2])&&r[f[0]]!==''&&r[f[0]]!=null)r[f[0]]=+r[f[0]]});if(c=='req'){r.status=ML[r.status]||r.status;if(r.hrg===''||r.hrg==null)r.hrg=n((find('items',r.item)||{}).harga);r.total=n(r.qty)*n(r.hrg)}return r});LAST[c]=JSON.stringify(DB[c])});OK=1;st('');route()}
-async function boot(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);try{ME=(await api('me')).me}catch(e){return showLg()}$('#lg').hidden=true;nav('');try{await pull()}catch(e){$('#mn').innerHTML='<h2>Gagal memuat Google Sheet</h2><p>'+E(e.message)+'</p>'}}
+async function boot(){
+  // Set tujuan landing secara eksplisit. Jangan mewarisi hash modul dari sesi/browser sebelumnya.
+  history.replaceState(null,'',location.pathname+location.search+'#home');
+  if(typeof CUR!=='undefined')CUR={p:'',arg:''};
+  if(typeof SEL!=='undefined')SEL=new Set();
+  if(typeof FL!=='undefined')FL={};
+  try{ME=(await api('me')).me}catch(e){return showLg()}
+  $('#lg').hidden=true;
+  // Tampilkan Menu Utama segera setelah autentikasi, sebelum data selesai dimuat.
+  route();
+  try{await pull()}catch(e){$('#mn').innerHTML='<h2>Gagal memuat Google Sheet</h2><p>'+E(e.message)+'</p>'}
+}
 const loadJS=(()=>{const c={};return u=>c[u]||(c[u]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{delete c[u];no(new Error('Gagal memuat '+u))};document.head.appendChild(e)}))})();
 const VER='2026-12-03.4',LG=['/logo.jpg','/logo.JPG','/logo.jpeg','/logo.png','/Logo.jpg','/Logo.png'];
 function lgf_(i){const k=+(i.dataset.k||0)+1;if(k<LG.length){i.dataset.k=k;i.src=LG[k]}else i.outerHTML='<i></i>'}
