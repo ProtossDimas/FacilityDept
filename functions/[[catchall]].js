@@ -137,9 +137,18 @@ export async function onRequest({ request, env, next }) {
     if (p === '/api/save' && post) {
       if (!DATA.includes(b.col) || !Array.isArray(b.keys) || !Array.isArray(b.rows)) return J({ error: 'Data tidak valid' }, 400);
       const ks = b.keys.map(String);
-      await G(env, `/values/${R(b.col)}:clear`, 'POST', {});
-      await G(env, `/values/${R(b.col)}!A1?valueInputOption=RAW`, 'PUT', { values: [ks, ...b.rows.map(r => ks.map(k => r[k] ?? ''))] });
-      return J({ ok: 1 });
+      // Tulis data baru terlebih dahulu. Jangan kosongkan seluruh tab sebelum
+      // penulisan berhasil, karena kegagalan PUT sebelumnya dapat menghapus data.
+      const previous = await G(env, `/values/${R(b.col)}?valueRenderOption=UNFORMATTED_VALUE`);
+      const previousRows = (previous.values || []).length;
+      const values = [ks, ...b.rows.map(r => ks.map(k => r[k] ?? ''))];
+      await G(env, `/values/${R(b.col)}!A1?valueInputOption=RAW`, 'PUT', { values });
+      // Bersihkan hanya sisa baris lama setelah penulisan baru berhasil.
+      const lastWrittenRow = values.length;
+      if (previousRows > lastWrittenRow) {
+        await G(env, `/values/${R(b.col)}!A${lastWrittenRow + 1}:ZZ${previousRows}:clear`, 'POST', {});
+      }
+      return J({ ok: 1, savedRows: b.rows.length });
     }
 
     if (['/api/users', '/api/user', '/api/regs', '/api/decide'].includes(p)) {
@@ -172,3 +181,4 @@ export async function onRequest({ request, env, next }) {
     return J({ error: 'Not found' }, 404);
   } catch (e) { return J({ error: e.message }, 500); }
 }
+
