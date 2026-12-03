@@ -6,6 +6,7 @@
  Spreadsheet harus di-share (Editor) ke GOOGLE_SERVICE_ACCOUNT_EMAIL.
 */
 const COLS = ['items', 'wh', 'proj', 'ppl', 'sup', 'open', 'in', 'out', 'ret', 'trf', 'opn', 'ast', 'mnt', 'req', 'log', 'users', 'regs'];
+const R = c => encodeURIComponent("'" + c + "'"); // nama tab dikutip agar aman (mis. tab 'in', 'open')
 const DATA = COLS.filter(c => !['users', 'regs'].includes(c));
 const enc = s => new TextEncoder().encode(s);
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -59,25 +60,25 @@ async function ensureTabs(env) {
   if (miss.length) {
     await G(env, ':batchUpdate', 'POST', { requests: miss.map(title => ({ addSheet: { properties: { title } } })) });
     for (const [t, h] of [['users', ['username', 'hash', 'role']], ['regs', ['username', 'hash', 'nama', 'tgl', 'status']]])
-      if (miss.includes(t)) await G(env, `/values/${t}!A1?valueInputOption=RAW`, 'PUT', { values: [h] });
+      if (miss.includes(t)) await G(env, `/values/${R(t)}!A1?valueInputOption=RAW`, 'PUT', { values: [h] });
   }
 }
 async function getUsers(env) {
-  try { const r = await G(env, '/values/users'); return (r.values || []).slice(1).map(([username, hash, role]) => ({ username, hash, role })); }
+  try { const r = await G(env, `/values/${R('users')}?valueRenderOption=UNFORMATTED_VALUE`); return (r.values || []).slice(1).map(([username, hash, role]) => ({ username, hash, role })); }
   catch { return []; }
 }
 async function putUsers(env, list) {
-  await G(env, '/values/users:clear', 'POST', {});
-  await G(env, '/values/users!A1?valueInputOption=RAW', 'PUT', { values: [['username', 'hash', 'role'], ...list.map(x => [x.username, x.hash, x.role])] });
+  await G(env, `/values/${R('users')}:clear`, 'POST', {});
+  await G(env, `/values/${R('users')}!A1?valueInputOption=RAW`, 'PUT', { values: [['username', 'hash', 'role'], ...list.map(x => [x.username, x.hash, x.role])] });
 }
 
 async function getRegs(env) {
-  try { const r = await G(env, '/values/regs'); return (r.values || []).slice(1).map(([username, hash, nama, tgl, status]) => ({ username, hash, nama, tgl, status })); }
+  try { const r = await G(env, `/values/${R('regs')}?valueRenderOption=UNFORMATTED_VALUE`); return (r.values || []).slice(1).map(([username, hash, nama, tgl, status]) => ({ username, hash, nama, tgl, status })); }
   catch { return []; }
 }
 async function putRegs(env, list) {
-  await G(env, '/values/regs:clear', 'POST', {});
-  await G(env, '/values/regs!A1?valueInputOption=RAW', 'PUT', { values: [['username', 'hash', 'nama', 'tgl', 'status'], ...list.map(x => [x.username, x.hash || '', x.nama, x.tgl, x.status])] });
+  await G(env, `/values/${R('regs')}:clear`, 'POST', {});
+  await G(env, `/values/${R('regs')}!A1?valueInputOption=RAW`, 'PUT', { values: [['username', 'hash', 'nama', 'tgl', 'status'], ...list.map(x => [x.username, x.hash || '', x.nama, x.tgl, x.status])] });
 }
 
 export async function onRequest({ request, env, next }) {
@@ -126,7 +127,7 @@ export async function onRequest({ request, env, next }) {
 
     if (p === '/api/data') {
       await ensureTabs(env);
-      const r = await G(env, '/values:batchGet?' + DATA.map(c => 'ranges=' + encodeURIComponent(c)).join('&')), o = {};
+      const r = await G(env, '/values:batchGet?' + DATA.map(c => 'ranges=' + R(c)).join('&') + '&valueRenderOption=UNFORMATTED_VALUE'), o = {};
       r.valueRanges.forEach((v, i) => {
         const [h, ...rows] = v.values || [[]];
         o[DATA[i]] = rows.map(row => Object.fromEntries(h.map((k, j) => [k, row[j] ?? ''])));
@@ -136,8 +137,8 @@ export async function onRequest({ request, env, next }) {
     if (p === '/api/save' && post) {
       if (!DATA.includes(b.col) || !Array.isArray(b.keys) || !Array.isArray(b.rows)) return J({ error: 'Data tidak valid' }, 400);
       const ks = b.keys.map(String);
-      await G(env, `/values/${b.col}:clear`, 'POST', {});
-      await G(env, `/values/${b.col}!A1?valueInputOption=RAW`, 'PUT', { values: [ks, ...b.rows.map(r => ks.map(k => r[k] ?? ''))] });
+      await G(env, `/values/${R(b.col)}:clear`, 'POST', {});
+      await G(env, `/values/${R(b.col)}!A1?valueInputOption=RAW`, 'PUT', { values: [ks, ...b.rows.map(r => ks.map(k => r[k] ?? ''))] });
       return J({ ok: 1 });
     }
 
