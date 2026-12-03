@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Facility Departement Monitoring System</title><style>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><title>Facility Departement Monitoring System</title><style>
 :root{--bg:#f5f6fa;--cd:#fff;--tx:#14181f;--mu:#6b7280;--bd:#e7e9ef;--ac:#CD0002;--sf:#fdecec;--wr:#b45309;--er:#CD0002;--hd:#f3f4f8;--gb:#e6f6ee;--gt:#137a55;--wb:#fef3e2;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--cd:#171b22;--tx:#e8ebf0;--mu:#98a2b3;--bd:#262c36;--ac:#ff3b3d;--sf:#2a1517;--wr:#f5b04c;--er:#ff6b6d;--hd:#1d222b;--gb:#12291f;--gt:#4ade9a;--wb:#2b2112;--sh:0 1px 2px #0006}}
+/* Tema dikunci ke light agar konsisten di semua perangkat. */
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr) 30px;grid-template-areas:"hd hd" "nv mn" "ft ft"}
 #hd{grid-area:hd;background:var(--cd);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:14px;padding:0 20px;position:relative;z-index:5}
@@ -46,6 +46,83 @@ details.xm{position:relative;display:inline-block}details.xm>summary{list-style:
 dialog.wd{width:min(940px,96vw)}#rl{min-width:700px}#rl td{padding:6px;white-space:normal;vertical-align:top}#rl input,#rl select{width:100%;min-width:80px}#rl small{display:block;min-height:16px}
 input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--ac)}.ck{cursor:pointer}
 @media print{#hd,nav,.bar,#ft{display:none}body{display:block}main{overflow:visible;padding:0}}
+
+/* === RESPONSIVE & LIGHT THEME CONSISTENCY === */
+:root{color-scheme:light;--bg:#f5f6fa;--cd:#fff;--tx:#14181f;--mu:#6b7280;--bd:#e7e9ef;--ac:#CD0002;--sf:#fdecec;--wr:#b45309;--er:#CD0002;--hd:#f3f4f8;--gb:#e6f6ee;--gt:#137a55;--wb:#fef3e2}
+html{color-scheme:light;background:#f5f6fa}
+body{min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--tx);overflow-x:hidden}
+main{min-width:0;min-height:0;overscroll-behavior:contain}
+nav{min-width:0;overscroll-behavior:contain}
+#hd{min-width:0}
+.bn{min-width:0;line-height:1.25}
+button,input,select,textarea{max-width:100%;color:var(--tx);background:#fff}
+input,select,textarea{min-width:0}
+button{touch-action:manipulation}
+.tw{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:max-content;min-width:100%}
+.bar{min-width:0;align-items:center}
+.bar>*{max-width:100%}
+dialog{color:var(--tx);background:#fff;max-width:96vw;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,23,42,.38)}
+#lg{background:linear-gradient(135deg,#f5f6fa 0%,#fff 58%,#fdecec 100%)}
+#lg form{background:#fff;color:#14181f;border:1px solid #e7e9ef;box-shadow:0 18px 55px rgba(16,24,40,.14)}
+#lg h1{color:#14181f}
+#lg h1 b{color:#CD0002}
+#lg p{color:#6b7280!important}
+#lg label{color:#4b5563}
+#lg input{background:#fff;color:#14181f;border-color:#d1d5db}
+#lger,#rger{color:#CD0002}
+#lg a{color:#CD0002}
+#lg form>p:last-child{color:#6b7280!important}
+.ts{background:#fff;color:#14181f;border:1px solid #e7e9ef;box-shadow:0 8px 30px rgba(16,24,40,.15)}
+.lb div{background:#fff;color:#14181f}
+@media(max-width:760px){
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"hd" "nv" "mn" "ft"}
+  body.hm{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hd" "mn" "ft"}
+  #hd{min-height:60px;height:auto;padding:8px 12px;gap:8px;flex-wrap:nowrap}
+  .bn{font-size:14px;gap:8px;overflow-wrap:anywhere}
+  .bn img{height:30px;max-width:76px;flex:none}
+  #sy{font-size:11px;max-width:20vw;overflow-wrap:anywhere}
+  .bl{width:40px;height:40px;flex:none}
+  .av{width:38px;height:38px;flex:none}
+  nav{max-width:100vw;flex-wrap:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain}
+  nav a{flex:none;min-height:40px}
+  main{padding:14px 12px;overflow-x:hidden}
+  h2{font-size:21px}
+  .hg{grid-template-columns:minmax(0,1fr);gap:12px}
+  .mc{padding:20px}
+  .g{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+  .bar{gap:8px}
+  .bar input,.bar select{flex:1 1 150px}
+  .bar button{min-height:42px}
+  input,select,textarea{font-size:16px;min-height:40px}
+  button{min-height:40px}
+  dialog{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:88dvh;padding:14px}
+  dialog.wd{width:calc(100vw - 12px);max-width:calc(100vw - 12px)}
+  #rl{min-width:680px}
+  #ft{min-height:38px;padding:8px 10px}
+  #nmn{top:62px;right:8px;width:calc(100vw - 16px);max-width:420px}
+}
+@media(max-width:420px){
+  #hd{gap:6px;padding-inline:9px}
+  .bn{font-size:12px;gap:6px}
+  .bn img{height:27px;max-width:62px}
+  #sy{display:none}
+  main{padding:12px 10px}
+  .mc{padding:17px}
+  .bar input[type=search]{min-width:0;flex-basis:100%}
+  .bar button{flex:1 1 auto}
+  dialog{padding:12px}
+}
+@media(hover:none) and (pointer:coarse){
+  button,nav a,.mc,summary,.ck{min-height:42px}
+  button:active,.mc:active{transform:scale(.99)}
+}
+@media print{
+  body{min-height:0;background:#fff;color:#000}
+  .tw{overflow:visible}
+}
+
 </style></head><body><div id="lg" hidden><form id=lgf onsubmit="return lgn(event)"><h1>Facility <b>Departement Monitoring System</b></h1><p style="color:#aaa;margin:0 0 14px">Masuk untuk mengakses sistem material &amp; tools</p><label>Username<input name=u autocomplete=username required></label><label>Password<input name=p type=password autocomplete=current-password required></label><div id=lger></div><button class=p style="width:100%">Masuk</button><a onclick="swl(1)">Belum punya akun? Ajukan akun baru</a><p style="text-align:center;color:#777;font-size:12px;margin:16px 0 0">© Copyright by Facility Departemen</p></form><form id=rg hidden onsubmit="return reg(event)"><h1>Ajukan <b>Akun</b></h1><p style="color:#aaa;margin:0 0 14px">Akun aktif setelah disetujui superadmin</p><label>Nama lengkap<input name=n required maxlength=60></label><label>Username<input name=u pattern="[\w.\-]{3,30}" title="3-30 karakter: huruf, angka, titik, strip" required></label><label>Password (min 8)<input name=p type=password minlength=8 autocomplete=new-password required></label><div id=rger></div><button class=p style="width:100%">Kirim permintaan</button><a onclick="swl(0)">Kembali ke login</a><p style="text-align:center;color:#777;font-size:12px;margin:16px 0 0">© Copyright by Facility Departemen</p></form></div><header id=hd></header><nav id="nv"></nav><main id="mn"></main><footer id="ft">© Copyright by Facility Departemen</footer><datalist id="dl"></datalist><dialog id="dg"><div id="fm"></div></dialog><input type="file" id="fi" accept=".json" hidden>
 <script>
 const $=s=>document.querySelector(s),K='wh_v1',E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -191,12 +268,12 @@ a('req',[{proj:'PRJ-001',tgl:today(),item:'MAT-001',qty:400,hrg:18500,total:7400
 a('fc',[{tgl:today(),proj:'PRJ-001',kat:'Transportasi',uraian:'Sewa truk pengiriman material',jumlah:1500000,status:'Perkiraan',cat:''}]);
 log('Muat data contoh','sys','');save();route()}
 const C39S='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. *$/+%',C39P='000110100100100001001100001101100000000110001100110000001110000000100101100100100001100100100001001001001001101001000000011001100011000001011000000001101100001100001001100000011100100000011001000011101000010000010011100010010001010010000000111100000110001000110000010110110000001011000001111000000010010001110010000011010000010000101110000100011000100010010100010101000010100010010001010000101010';
-let SC=null,CAM=null,QW='',QP='';
+let SC=null,CAM=null,CAM_STARTING=false,CAM_STOP_REQUESTED=false,QW='',QP='';
 function bc(t){t='*'+String(t).toUpperCase()+'*';let x=0,r='';for(const ch of t){const k=C39S.indexOf(ch);if(k<0)return'';const p=C39P.substr(k*9,9);for(let i=0;i<9;i++){const w=p[i]=='1'?3:1;if(i%2==0)r+=`<rect x=${x} width=${w} height=50 />`;x+=w}x+=1}return`<svg viewBox="-10 0 ${x+19} 50" preserveAspectRatio="none" fill="#000">${r}</svg>`}
 P.lbl=()=>`<h2>Cetak Label Barcode</h2><div class=bar><input type=search id=q placeholder="Filter kode / nama" oninput="lb()"><button class=p onclick="print()">Cetak</button></div><p class=mu>Format Code 39, terbaca kamera (menu Scan) dan scanner USB/Bluetooth. Label alat memakai Asset ID. Kode dengan huruf kecil dicetak sebagai huruf besar; karakter di luar A-Z 0-9 - . $ / + % tidak didukung.</p><div id=tb class=lb></div>`;
 function lb(){const q=(($('#q')||{}).value||'').toLowerCase(),L=[...DB.ast.map(a=>[a.id,(find('items',a.item)||{}).nama,'ASSET']),...DB.items.map(i=>[i.kode,i.nama,i.jenis])].filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q));$('#tb').innerHTML=L.map(x=>`<div>${bc(x[0])}<b>${E(x[0])}</b><br>${E(x[1])}<br><small>${E(x[2])}</small></div>`).join('')||'<p class=mu>Belum ada data</p>'}
 P.lbl.after=lb;
-P.scan=()=>`<h2>Scan Barang</h2><div class=bar><input id=sc placeholder="Scan / ketik kode lalu Enter" style="flex:1;min-width:200px" onkeydown="if(event.key=='Enter'){look(this.value);this.value=''}"><button class=p onclick="cam()">Buka kamera</button><button onclick="$('#sf').click()">Foto barcode</button><button onclick="camStop()">Stop</button><input type=file id=sf accept="image/*" capture=environment hidden onchange="pic(this)"></div><div id=rd style="max-width:460px;margin-bottom:12px"></div><div id=rf hidden></div><div id=sr><p class=mu>Arahkan kamera ke barcode/QR, atau pakai scanner USB di kolom di atas.</p></div>`;
+P.scan=()=>`<h2>Scan Barang</h2><div class=bar><input id=sc placeholder="Scan / ketik kode lalu Enter" style="flex:1;min-width:200px" onkeydown="if(event.key=='Enter'){look(this.value);this.value=''}"><button class=p onclick="cam()">Buka kamera</button><button onclick="$('#sf').click()">Foto barcode</button><button onclick="camStop(true)">Stop</button><input type=file id=sf accept="image/*" capture=environment hidden onchange="pic(this)"></div><div id=rd style="max-width:460px;margin-bottom:12px"></div><div id=rf hidden></div><div id=sr><p class=mu>Arahkan kamera ke barcode/QR, atau pakai scanner USB di kolom di atas.</p></div>`;
 P.scan.after=()=>res();
 function look(c){c=String(c||'').trim();if(!c)return;const u=c.toUpperCase(),a=DB.ast.find(x=>String(x.id).toUpperCase()==u),i=a?find('items',a.item):DB.items.find(x=>String(x.kode).toUpperCase()==u);SC=i?{i:i.kode,a:a&&a.id}:{x:c};res()}
 function hist(k,as,all){const r=[];[['Masuk','in'],['Keluar','out'],['Kembali','ret'],['Transfer','trf'],['Opname','opn']].forEach(([t,c])=>DB[c].forEach(x=>{if(x.item==k&&(!as||x.asset===undefined||x.asset==as))r.push([x.tgl,t,x.no,x.wh||(x.dari?x.dari+' → '+x.ke:''),x.qty??x.selisih,x.status,x.ambil||x.oleh||x.periksa||''])}));
@@ -204,19 +281,41 @@ return r.sort((a,b)=>String(b[0]).localeCompare(String(a[0]))).slice(0,all?99999
 function res(){const o=$('#sr');if(!o||!SC)return;
 if(SC.x){o.innerHTML=`<p>Kode <b>${E(SC.x)}</b> tidak ditemukan.</p><button class=p onclick="openForm('items','',{kode:SC.x})">+ Tambah ke Master Barang</button>`;return}
 const i=find('items',SC.i),a=SC.a&&find('ast',SC.a),s=Object.values(stock()).filter(x=>x.i==i.kode),QK=!a&&i.jenis=='Consumable';
-o.innerHTML=`<div class=tw style="padding:14px"><h3 style="margin:0">${E(i.nama)}</h3><small>${E(i.kode)} · ${E(i.spek)} · ${E(i.jenis)}</small>${a?`<p>Asset <b>${E(a.id)}</b> ${tag(a.status)} · PIC: ${E(a.pic||'-')}</p>`:''}<p>Stok: ${s.map(x=>`${E(x.w)}${x.rak?' (rak '+E(x.rak)+')':''} <b>${fmt(x.end)}</b>`).join(' · ')||'0'} ${E(i.sat)} · Harga ${rp(i.harga)}</p><div class=bar>${QK?'':`<button class=p onclick="act('in')">+ Tambah stok</button><button class=p onclick="act('out')">Pengambilan</button>`}<button class=p onclick="act('ret')">Pengembalian</button><button onclick="cam()">Scan berikutnya</button></div></div>${QK?qp(i):''}<h3>Riwayat</h3><div class=bar><button onclick="exh('x')">Excel</button><button onclick="exh('p')">PDF</button></div>`+tbl(['Tanggal','Jenis','No.','Gudang','Qty / Biaya','Status','Oleh'],hist(i.kode,SC.a).map(h=>`<tr>${h.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`))}
+o.innerHTML=`<div class=tw style="padding:14px"><h3 style="margin:0">${E(i.nama)}</h3><small>${E(i.kode)} · ${E(i.spek)} · ${E(i.jenis)}</small>${a?`<p>Asset <b>${E(a.id)}</b> ${tag(a.status)} · PIC: ${E(a.pic||'-')}</p>`:''}<p>Stok: ${s.map(x=>`${E(x.w)}${x.rak?' (rak '+E(x.rak)+')':''} <b>${fmt(x.end)}</b>`).join(' · ')||'0'} ${E(i.sat)} · Harga ${rp(i.harga)}</p><div class=bar>${QK?'':`<button class=p onclick="act('in')">+ Tambah stok</button><button class=p onclick="act('out')">Pengambilan</button>`}<button class=p onclick="act('ret')">Pengembalian</button><button onclick="nextScan()">Scan berikutnya</button></div></div>${QK?qp(i):''}<h3>Riwayat</h3><div class=bar><button onclick="exh('x')">Excel</button><button onclick="exh('p')">PDF</button></div>`+tbl(['Tanggal','Jenis','No.','Gudang','Qty / Biaya','Status','Oleh'],hist(i.kode,SC.a).map(h=>`<tr>${h.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`))}
 function act(m){const i=find('items',SC.i),a=SC.a&&find('ast',SC.a),pre={item:i.kode};if(a){pre.asset=a.id;pre.qty=1}
 if(m=='in'){pre.harga=i.harga;pre.sup=i.sup}
 if(m=='out'){const s=Object.values(stock()).filter(x=>x.i==i.kode&&x.end>0).sort((p,q)=>q.end-p.end)[0];pre.wh=s?s.w:a?a.wh:'';pre.status=i.jenis=='Reusable'?'Dipinjam':'Dipakai'}
 if(m=='ret'){const o=[...DB.out].reverse().find(x=>x.item==i.kode&&['Dipinjam','Sebagian'].includes(x.status)&&(!a||x.asset==a.id));if(o){pre.issue=o.no;pre.wh=o.wh;if(!a)pre.qty=Math.max(1,n(o.qty)-DB.ret.filter(y=>y.issue==o.no).reduce((t,y)=>t+n(y.qty),0))}else if(a)pre.wh=a.wh}
 openForm(m,'',pre)}
-async function cam(){if(CAM)return;
-try{await loadJS('/lib/html5-qrcode.min.js')}catch(e){return alert('Pemindai gagal dimuat. Periksa koneksi, atau gunakan tombol Foto barcode / scanner USB.')}
-if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return alert('Browser ini tidak mengizinkan kamera langsung (mis. browser di dalam aplikasi lain). Buka lewat Chrome, Safari, Edge atau Huawei Browser, atau pakai tombol Foto barcode.');
-const F=Html5QrcodeSupportedFormats,c={fps:10,qrbox:(w,h)=>{const m=Math.min(w,h);return{width:Math.floor(m*.85),height:Math.floor(m*.5)}}},ok=t=>{camStop();look(t)};
-CAM=new Html5Qrcode('rd',{formatsToSupport:[F.QR_CODE,F.CODE_39,F.CODE_128,F.EAN_13,F.EAN_8,F.UPC_A,F.ITF],experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false});
-try{await CAM.start({facingMode:'environment'},c,ok)}catch(e){try{const l=await Html5Qrcode.getCameras();if(!l.length)throw e;await CAM.start(l[l.length-1].id,c,ok)}catch(x){CAM=null;alert('Kamera tidak bisa dibuka. Izinkan akses kamera di browser (alamat harus https), atau pakai tombol Foto barcode.')}}}
-async function camStop(){if(CAM){const c=CAM;CAM=null;try{await c.stop();c.clear()}catch(e){}}}
+function scanPrompt(){const o=$('#sr');if(o)o.innerHTML='<p class=mu>Arahkan kamera ke barcode/QR, atau pakai scanner USB di kolom di atas.</p>';const d=$('#rd');if(d)d.innerHTML='';const f=$('#sc');if(f)f.value=''}
+async function cam(){if(CAM||CAM_STARTING)return;
+CAM_STARTING=true;CAM_STOP_REQUESTED=false;
+try{
+  try{await loadJS('/lib/html5-qrcode.min.js')}catch(e){throw new Error('Pemindai gagal dimuat. Periksa koneksi, atau gunakan tombol Foto barcode / scanner USB.')}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Browser ini tidak mengizinkan kamera langsung. Buka lewat Chrome/Safari/Edge dengan HTTPS, atau gunakan Foto barcode.');
+  const F=Html5QrcodeSupportedFormats,c={fps:10,qrbox:(w,h)=>{const m=Math.min(w,h);return{width:Math.floor(m*.85),height:Math.floor(m*.5)}}};
+  const ok=t=>{camStop(false).finally(()=>look(t))};
+  const scanner=new Html5Qrcode('rd',{formatsToSupport:[F.QR_CODE,F.CODE_39,F.CODE_128,F.EAN_13,F.EAN_8,F.UPC_A,F.ITF],experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false});
+  CAM=scanner;
+  try{await scanner.start({facingMode:'environment'},c,ok)}
+  catch(e){const l=await Html5Qrcode.getCameras();if(!l.length)throw e;await scanner.start(l[l.length-1].id,c,ok)}
+  CAM_STARTING=false;
+  if(CAM_STOP_REQUESTED)await camStop(false);
+}catch(e){
+  CAM_STARTING=false;CAM_STOP_REQUESTED=false;
+  const scanner=CAM;CAM=null;
+  if(scanner){try{await scanner.stop()}catch(_){}try{scanner.clear()}catch(_){}}
+  const d=$('#rd');if(d)d.innerHTML='';
+  alert(e.message||'Kamera tidak bisa dibuka. Izinkan akses kamera di browser dan pastikan alamat menggunakan HTTPS.');
+}}
+async function camStop(reset=true){
+  if(reset){SC=null;scanPrompt()}
+  if(CAM_STARTING){CAM_STOP_REQUESTED=true;return}
+  const scanner=CAM;CAM=null;CAM_STOP_REQUESTED=false;
+  if(scanner){try{await scanner.stop()}catch(e){}try{scanner.clear()}catch(e){}}
+  const d=$('#rd');if(d)d.innerHTML='';
+}
+function nextScan(){SC=null;scanPrompt();cam()}
 async function pic(el){const f=el.files[0];el.value='';if(!f)return;try{await loadJS('/lib/html5-qrcode.min.js');const F=Html5QrcodeSupportedFormats,q=new Html5Qrcode('rf',{formatsToSupport:[F.QR_CODE,F.CODE_39,F.CODE_128,F.EAN_13,F.EAN_8,F.UPC_A,F.ITF],verbose:false});try{look(await q.scanFile(f,false))}finally{q.clear()}}catch(e){alert('Barcode tidak terbaca. Foto ulang dari jarak lebih dekat, tegak lurus, dengan cahaya cukup.')}}
 P.usr=()=>`<h2>Kelola Pengguna</h2><h3>Permintaan akun</h3><div id=rq></div><h3>Buat akun langsung</h3><form class=bar onsubmit="return au(event)"><input name=u placeholder="username" pattern="[\\w.\\-]{3,30}" required><input name=p type=password placeholder="password (min 8)" minlength=8 required><select name=r><option>staff</option><option>admin</option></select><button class=p>Simpan / Reset password</button></form><h3>Akun aktif</h3><div id=tb></div>`;
 P.usr.after=async()=>{try{const[d,q]=await Promise.all([api('users'),api('regs')]);
