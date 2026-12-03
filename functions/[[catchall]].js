@@ -5,7 +5,7 @@
    SESSION_SECRET (string acak panjang), ADMIN_USERNAME + ADMIN_PASSWORD (= akun SUPERADMIN)
  Spreadsheet harus di-share (Editor) ke GOOGLE_SERVICE_ACCOUNT_EMAIL.
 */
-const COLS = ['items', 'wh', 'proj', 'ppl', 'sup', 'open', 'in', 'out', 'ret', 'trf', 'opn', 'ast', 'mnt', 'req', 'log', 'users', 'regs'];
+const COLS = ['items', 'wh', 'proj', 'ppl', 'sup', 'open', 'in', 'out', 'ret', 'trf', 'opn', 'ast', 'mnt', 'req', 'fc', 'log', 'users', 'regs'];
 const R = c => encodeURIComponent("'" + c + "'"); // nama tab dikutip agar aman (mis. tab 'in', 'open')
 const DATA = COLS.filter(c => !['users', 'regs'].includes(c));
 const enc = s => new TextEncoder().encode(s);
