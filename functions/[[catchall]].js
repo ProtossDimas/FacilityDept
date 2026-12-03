@@ -18,22 +18,28 @@ const hmac = async (k, d) => b64(await crypto.subtle.sign('HMAC',
 const derivePw = async (p, salt, iterations) => b64(await crypto.subtle.deriveBits(
   { name: 'PBKDF2', salt: enc(salt), iterations, hash: 'SHA-256' },
   await crypto.subtle.importKey('raw', enc(p), 'PBKDF2', false, ['deriveBits']), 256));
+// Cloudflare Web Crypto runtime yang digunakan membatasi PBKDF2 hingga 100.000 iterasi.
+const PBKDF2_ITERATIONS = 100000;
 const makePw = async p => {
   const salt = crypto.randomUUID().replace(/-/g, '');
-  const iterations = 600000;
-  return `v2$${iterations}$${salt}$${await derivePw(p, salt, iterations)}`;
+  return `v3$${PBKDF2_ITERATIONS}$${salt}$${await derivePw(p, salt, PBKDF2_ITERATIONS)}`;
 };
 const verifyPw = async (p, stored) => {
   if (!stored) return false;
-  if (stored.startsWith('v2$')) {
-    const [, it, salt, hash] = stored.split('$');
-    const iterations = Number(it);
-    if (!Number.isInteger(iterations) || iterations < 600000 || iterations > 2000000 || !salt || !hash) return false;
-    return await derivePw(p, salt, iterations) === hash;
+  try {
+    if (stored.startsWith('v3$') || stored.startsWith('v2$')) {
+      const [, it, salt, hash] = stored.split('$');
+      const iterations = Number(it);
+      if (!Number.isInteger(iterations) || iterations < 1 || iterations > PBKDF2_ITERATIONS || !salt || !hash) return false;
+      return await derivePw(p, salt, iterations) === hash;
+    }
+    // Legacy hash format: PBKDF2-SHA256, 100,000 iterations.
+    const [salt, hash] = stored.split(':');
+    return !!salt && !!hash && await derivePw(p, salt, PBKDF2_ITERATIONS) === hash;
+  } catch (err) {
+    // Old v2 hashes with >100,000 iterations cannot be verified by this runtime.
+    return false;
   }
-  // Legacy hash compatibility: old accounts used PBKDF2-SHA256 with 100,000 iterations.
-  const [salt, hash] = stored.split(':');
-  return !!salt && !!hash && await derivePw(p, salt, 100000) === hash;
 };
 const passwordPolicy = p => {
   const groups = [/[a-z]/.test(p), /[A-Z]/.test(p), /[0-9]/.test(p), /[^A-Za-z0-9]/.test(p)].filter(Boolean).length;
@@ -128,7 +134,7 @@ export async function onRequest({ request, env, next }) {
         if (await verifyPw(pass, x.hash)) {
           role = x.role;
           passwordChangedNotice = !!x.pw_notice;
-          const legacyHash = !x.hash.startsWith('v2$');
+          const legacyHash = !x.hash.startsWith('v3$');
           x.pw_notice = false;
           // Upgrade legacy 100k PBKDF2 hashes after successful authentication.
           if (legacyHash) x.hash = await makePw(pass);
@@ -198,7 +204,7 @@ export async function onRequest({ request, env, next }) {
         users.push(x);
       }
       x.hash = await makePw(nextPass);
-      x.pw_notice = false;
+      x.pw_notice = true;
       await putUsers(env, users);
       const token = await mkToken({ u: S.u, r: S.r, e: Date.now() + 12 * 3600e3 }, env.SESSION_SECRET);
       return J({ ok: 1 }, 200, { 'set-cookie': CK(token, 43200) });
