@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><title>Facility Departement Monitoring System</title><style>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0d12"><title>Facility Departement Monitoring System</title><style>
 :root{--bg:#f5f6fa;--cd:#fff;--tx:#14181f;--mu:#6b7280;--bd:#e7e9ef;--ac:#CD0002;--sf:#fdecec;--wr:#b45309;--er:#CD0002;--hd:#f3f4f8;--gb:#e6f6ee;--gt:#137a55;--wb:#fef3e2;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* Tema dikunci ke light agar konsisten di semua perangkat. */
 *{box-sizing:border-box}html,body{height:100%;margin:0}
@@ -65,16 +65,17 @@ button{touch-action:manipulation}
 .bar>*{max-width:100%}
 dialog{color:var(--tx);background:#fff;max-width:96vw;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(15,23,42,.38)}
-#lg{background:linear-gradient(135deg,#f5f6fa 0%,#fff 58%,#fdecec 100%)}
-#lg form{background:#fff;color:#14181f;border:1px solid #e7e9ef;box-shadow:0 18px 55px rgba(16,24,40,.14)}
-#lg h1{color:#14181f}
-#lg h1 b{color:#CD0002}
-#lg p{color:#6b7280!important}
-#lg label{color:#4b5563}
-#lg input{background:#fff;color:#14181f;border-color:#d1d5db}
-#lger,#rger{color:#CD0002}
-#lg a{color:#CD0002}
-#lg form>p:last-child{color:#6b7280!important}
+/* LOGIN ONLY: restore the original IDS red + charcoal theme. The authenticated app theme is intentionally untouched. */
+#lg{background:linear-gradient(135deg,#090a0e 0%,#171018 48%,#3a0000 78%,#CD0002 180%)}
+#lg form{background:#14141a;color:#fff;border:1px solid #29232a;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#lg h1,#lg h1 b{color:#fff}
+#lg p{color:#aaa!important}
+#lg label{color:#c4c4cc}
+#lg input{background:#1e1e26;color:#fff;border-color:#383842}
+#lg input:focus{border-color:#CD0002;box-shadow:0 0 0 3px rgba(205,0,2,.2)}
+#lger,#rger{color:#ff7779}
+#lg a{color:#ff7779}
+#lg form>p:last-child{color:#888!important}
 .ts{background:#fff;color:#14181f;border:1px solid #e7e9ef;box-shadow:0 8px 30px rgba(16,24,40,.15)}
 .lb div{background:#fff;color:#14181f}
 @media(max-width:760px){
@@ -122,6 +123,112 @@ dialog::backdrop{background:rgba(15,23,42,.38)}
 @media print{
   body{min-height:0;background:#fff;color:#000}
   .tw{overflow:visible}
+}
+
+
+/* === UNIFIED RED + DARK THEME: DESKTOP, TABLET, AND MOBILE === */
+:root{
+  color-scheme:dark;
+  --bg:#0b0d12;
+  --cd:#171b23;
+  --tx:#f3f4f6;
+  --mu:#9ca3af;
+  --bd:#292f3a;
+  --ac:#ed1c24;
+  --sf:#35171c;
+  --wr:#f0b35a;
+  --er:#ff5a60;
+  --hd:#202633;
+  --gb:#153328;
+  --gt:#6dd6a6;
+  --wb:#382b18;
+  --sh:0 8px 26px rgba(0,0,0,.28);
+}
+html,body{background:#0b0d12;color:#f3f4f6;color-scheme:dark}
+body{background:var(--bg);color:var(--tx)}
+#hd,nav{background:#151a22;border-color:var(--bd);color:var(--tx)}
+#hd{border-bottom:1px solid var(--bd)}
+nav{border-right:1px solid var(--bd)}
+nav a{color:var(--tx)}
+nav a:hover{background:#202633}
+nav a.on{background:#35171c;color:#ff5a60}
+nav a:before{background:#394150}
+nav a.on:before{background:#ed1c24}
+button,input,select,textarea{
+  color:var(--tx);
+  background:#171d26;
+  border-color:#303846;
+}
+button:hover{background:#252c38}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--ac);
+  box-shadow:0 0 0 3px rgba(237,28,36,.2);
+}
+button.p{
+  background:#ed1c24;
+  border-color:#ed1c24;
+  color:#fff;
+  box-shadow:0 3px 12px rgba(237,28,36,.24);
+}
+button.p:hover{background:#ff3038}
+.tw,.k,.ch,.mc,.card,.panel{
+  background:var(--cd);
+  color:var(--tx);
+  border-color:var(--bd);
+  box-shadow:var(--sh);
+}
+th{background:#202633;color:#aeb7c5}
+td{color:var(--tx);border-color:var(--bd)}
+tbody tr:hover{background:#202633}
+.tg{background:#153328;color:#6dd6a6}
+.tg.e{background:#35171c;color:#ff7278}
+.tg.w{background:#382b18;color:#f0b35a}
+dialog,#pmn,#nmn{
+  background:#171b23;
+  color:#f3f4f6;
+  border:1px solid #303846;
+  box-shadow:0 20px 60px rgba(0,0,0,.55);
+}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+#pmn button{background:transparent;color:#f3f4f6}
+#pmn button:hover{background:#252c38}
+#pmn button.pm-logout{color:#ff5a60;border-color:var(--bd)}
+#lg{
+  background:linear-gradient(135deg,#090a0e 0%,#15151c 48%,#3a0000 100%);
+}
+#lg form{
+  background:#151820;
+  color:#f3f4f6;
+  border:1px solid #303846;
+  box-shadow:0 24px 70px rgba(0,0,0,.6);
+}
+#lg h1{color:#f3f4f6}
+#lg h1 b{color:#ff3038}
+#lg p{color:#aeb7c5!important}
+#lg label{color:#c4cad4}
+#lg input{
+  background:#0f131a;
+  color:#f3f4f6;
+  border-color:#343c49;
+}
+#lg input::placeholder{color:#778191}
+#lger,#rger{color:#ff7278}
+#lg a{color:#ff5a60}
+#lg form>p:last-child{color:#9ca3af!important}
+.ts{
+  background:#171b23;
+  color:#f3f4f6;
+  border:1px solid #303846;
+  box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+.lb div{
+  background:#171b23;
+  color:#f3f4f6;
+  border:1px solid #303846;
+}
+#ft{background:#151a22;color:#9ca3af;border-color:#292f3a}
+@media(prefers-color-scheme:light){
+  html,body{color-scheme:dark;background:#0b0d12}
 }
 
 </style></head><body><div id="lg" hidden><form id=lgf onsubmit="return lgn(event)"><h1>Facility <b>Departement Monitoring System</b></h1><p style="color:#aaa;margin:0 0 14px">Masuk untuk mengakses sistem material &amp; tools</p><label>Username<input name=u autocomplete=username required></label><label>Password<input name=p type=password autocomplete=current-password required></label><div id=lger></div><button class=p style="width:100%">Masuk</button><a onclick="swl(1)">Belum punya akun? Ajukan akun baru</a><p style="text-align:center;color:#777;font-size:12px;margin:16px 0 0">© Copyright by Facility Departemen</p></form><form id=rg hidden onsubmit="return reg(event)"><h1>Ajukan <b>Akun</b></h1><p style="color:#aaa;margin:0 0 14px">Akun aktif setelah disetujui superadmin</p><label>Nama lengkap<input name=n required maxlength=60></label><label>Username<input name=u pattern="[\w.\-]{3,30}" title="3-30 karakter: huruf, angka, titik, strip" required></label><label>Password (min 12; kombinasi huruf, angka, simbol)<input name=p type=password minlength=12 autocomplete=new-password required></label><div id=rger></div><button class=p style="width:100%">Kirim permintaan</button><a onclick="swl(0)">Kembali ke login</a><p style="text-align:center;color:#777;font-size:12px;margin:16px 0 0">© Copyright by Facility Departemen</p></form></div><header id=hd></header><nav id="nv"></nav><main id="mn"></main><footer id="ft">© Copyright by Facility Departemen</footer><datalist id="dl"></datalist><dialog id="dg"><div id="fm"></div></dialog><input type="file" id="fi" accept=".json" hidden>
